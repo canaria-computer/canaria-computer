@@ -1,7 +1,7 @@
 Hello World 👋
 ===
 
-![沖縄南部で撮影した写真](img/okinawa.png)
+![沖縄南部で撮影した写真](img/okinawa.avif)
 
 自己紹介
 ---
