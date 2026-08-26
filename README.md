@@ -1,7 +1,7 @@
 Hello World 👋
 ===
 
-![沖縄南部で撮影した写真](img/okinawa.png)
+![沖縄南部で撮影した写真](img/okinawa.avif)
 
 自己紹介
 ---
@@ -23,7 +23,7 @@ SNS
 Github ステータス
 ---
 
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=canaria-computer)
+[![GitHub Stats](https://github-stats-extended.vercel.app/api/top-langs?username=canaria-computer&langs_count=6&theme=tokyonight)](https://github-stats-extended.vercel.app/api/top-langs?username=canaria-computer&langs_count=6&theme=tokyonight)
 
 16personalities
 ---
