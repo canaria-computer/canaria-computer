@@ -9,8 +9,6 @@ Hello World 👋
 好きなプログラミング言語:TypeScript,JavaScript,Go
 沖縄生まれ。
 
-⚡ React ,Next.js,FIDO Authentication を勉強中
-
 SNS
 ---
 
