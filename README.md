@@ -2,6 +2,8 @@ Hello World 👋
 ===
 
 ![沖縄南部で撮影した写真](img/okinawa.avif)
+[![My Skills](https://it-icons.ka-non.workers.dev/icons?i=cloudflare,js,ts,html,css,hono,tailwind,sqlite,drizzle,androidstudio,arduino,bash,debian,discord,electron,eslint,github,git,gitlab,ipfs,jsr,lit,nim,nodejs,nitro,npm,playwright,prettier,prisma,powershell,pnpm,py,raspberrypi,redis,regex,redux,rust,selenium,solidjs,tauri,swr,ubuntu,valibot,vite,vitest,vscode,vscodium,wasm,workers&theme=light&perline=10)](https://it-icons.ka-non.workers.dev/builder?i=cloudflare,js,ts,html,css,hono,tailwind,sqlite,drizzle,androidstudio,arduino,bash,debian,discord,electron,eslint,github,git,gitlab,ipfs,jsr,lit,nim,nodejs,nitro,npm,playwright,prettier,prisma,powershell,pnpm,py,raspberrypi,redis,regex,redux,rust,selenium,solidjs,tauri,swr,ubuntu,valibot,vite,vitest,vscode,vscodium,wasm,workers&theme=light&perline=10)
+
 
 自己紹介
 ---
