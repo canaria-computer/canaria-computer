@@ -1,0 +1,72 @@
+name: Mirror repositories
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-repositories
+  cancel-in-progress: false
+
+jobs:
+  mirror-gitea:
+    name: Mirror to Gitea
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Push to Gitea
+        env:
+          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+        run: |
+          git push \
+            "https://canaria-computer:${GITEA_TOKEN}@gitea.com/canaria-computer/.profile.git" \
+            HEAD:refs/heads/main
+
+  mirror-gitlab:
+    name: Mirror to GitLab
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.GITLAB_SSH_PRIVATE_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" \
+            > ~/.ssh/gitlab-mirror
+
+          chmod 600 ~/.ssh/gitlab-mirror
+
+          cat > ~/.ssh/known_hosts <<'EOF'
+          gitlab.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAfuCHKVTjquxvt6CM6tdG4SLp1Btn/nOeHHE5UOzRdf
+          EOF
+
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Push to GitLab
+        env:
+          GIT_SSH_COMMAND: >-
+            ssh -i ~/.ssh/gitlab-mirror
+            -o IdentitiesOnly=yes
+            -o StrictHostKeyChecking=yes
+            -o BatchMode=yes
+        run: |
+          git push \
+            git@gitlab.com:canaria-computer/canaria-computer.git \
+            HEAD:refs/heads/main
