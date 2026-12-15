@@ -14,24 +14,6 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  mirror-gitea:
-    name: Mirror to Gitea
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Push to Gitea
-        env:
-          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
-        run: |
-          git push \
-            "https://canaria-computer:${GITEA_TOKEN}@gitea.com/canaria-computer/.profile.git" \
-            HEAD:refs/heads/main
-
   mirror-gitlab:
     name: Mirror to GitLab
     runs-on: ubuntu-latest
